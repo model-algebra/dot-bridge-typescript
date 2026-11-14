@@ -1,0 +1,15 @@
+digraph "shop_database" {
+	graph [rankdir="LR", fontname="Helvetica", nodesep=0.4, ranksep=1.2];
+	node [shape="Mrecord", fontname="Helvetica", fontsize=10];
+	edge [fontname="Helvetica", fontsize=8];
+
+	"DeliveryType" [label="DeliveryType|<id> id\ :\ INT32\ *\ [PK]\l|<name> name\ :\ STRING(100)\ *\l|<description> description\ :\ TEXT\l|<price> price\ :\ DECIMAL(10,2)\ *\l"];
+	"Discount" [label="Discount|<id> id\ :\ INT32\ *\ [PK]\l|<code> code\ :\ STRING(50)\ *\l|<percentage> percentage\ :\ DECIMAL(5,2)\ *\l|<validFrom> validFrom\ :\ DATE\ *\l|<validTo> validTo\ :\ DATE\ *\l"];
+	"Order" [label="Order|<id> id\ :\ INT32\ *\ [PK]\l|<userId> userId\ :\ INT32\ *\ [FK]\l|<deliveryTypeId> deliveryTypeId\ :\ INT32\ *\ [FK]\l|<discountId> discountId\ :\ INT32\ [FK]\l|<status> status\ :\ ENUM\ *\l|<totalPrice> totalPrice\ :\ DECIMAL(10,2)\ *\l|<createdAt> createdAt\ :\ TIMESTAMP\ *\l"];
+	"Product" [label="Product|<id> id\ :\ INT32\ *\ [PK]\l|<name> name\ :\ STRING(255)\ *\l|<description> description\ :\ TEXT\l|<price> price\ :\ DECIMAL(10,2)\ *\l|<stockQuantity> stockQuantity\ :\ INT32\ *\l"];
+	"User" [label="User|<id> id\ :\ INT32\ *\ [PK]\l|<userName> userName\ :\ STRING(100)\ *\l|<email> email\ :\ STRING(255)\ *\l|<passwordHash> passwordHash\ :\ STRING(255)\ *\l|<createdAt> createdAt\ :\ TIMESTAMP\ *\l"];
+
+	"Order":"userId" -> "User":"id";
+	"Order":"deliveryTypeId" -> "DeliveryType":"id";
+	"Order":"discountId" -> "Discount":"id";
+}
