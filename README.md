@@ -36,7 +36,7 @@ For the `Order` model of the shop example:
 - **Tables** are [`Mrecord`](https://graphviz.org/doc/info/shapes.html#record) nodes, drawn vertically: the model
   name on top (with its schema, `shop.Order`), then one row per field. The model description is the tooltip.
 - **Fields** are `name : TYPE * [PK, FK, UQ]`:
-  - the type with its parameters: `STRING(100)`, `DECIMAL(10,2)`, `TIMESTAMP(3)`, `OBJECT(Address)`, `ARRAY(INT32)`
+  - the type with its parameters: `STRING(100)`, `DECIMAL(10,2)`, `TIMESTAMP(3)`, `OBJECT(Address)`, `ARRAY(INT32)`, `RANGE(DATE)`
   - `*`: not null (`nullable: false`, or a primary key)
   - `PK`: primary key, of the field or of a table constraint; `FK`: foreign key; `UQ`: unique
 - **Foreign keys** are edges from the field to the referenced field, labelled with their actions:

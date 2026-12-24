@@ -182,6 +182,7 @@ describe('typeText', () => {
         [{ type: 'OBJECT' }, 'OBJECT'],
         [{ type: 'ARRAY' }, 'ARRAY'],
         [{ type: 'ARRAY', parameters: { items: { type: 'STRING', parameters: { length: 5 } } } }, 'ARRAY(STRING(5))'],
+        [{ type: 'RANGE', parameters: { items: { type: 'DATE' } } }, 'RANGE(DATE)'],
         [{ type: 'ENUM', parameters: { values: ['A'] } }, 'ENUM'],
     ])('%j is %s', (field, text) => {
         expect(typeText(field)).toBe(text);

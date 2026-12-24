@@ -210,7 +210,8 @@ export function typeText(field: { type: string, parameters?: Record<string, any>
         case 'OBJECT':
             return typeof parameters.ref === 'string' ? `OBJECT(${parameters.ref})` : 'OBJECT';
         case 'ARRAY':
-            return parameters.items?.type !== undefined ? `ARRAY(${typeText(parameters.items)})` : 'ARRAY';
+        case 'RANGE':
+            return parameters.items?.type !== undefined ? `${field.type}(${typeText(parameters.items)})` : field.type;
         default:
             return field.type;
     }
